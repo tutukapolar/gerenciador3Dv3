@@ -349,7 +349,7 @@ export default function CalculadoraTab() {
                             <Lock className="w-4 h-4" /> Marketplaces Bloqueados
                           </div>
                           <p className="text-xs text-slate-400">
-                            Cálculo de taxas e preços para <strong>Shopee, Mercado Livre e TikTok Shop</strong> disponíveis apenas no <strong>Plano PRO</strong>.
+                            Cálculo de taxas e preços para <strong>Mercado Livre e TikTok Shop</strong> disponível apenas no <strong>Plano PRO</strong>.
                           </p>
                           <button
                             type="button"
@@ -360,12 +360,7 @@ export default function CalculadoraTab() {
                           </button>
                         </div>
                       ) : (
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-                          <div className="bg-slate-900 border border-orange-500/30 p-3 rounded-lg text-center">
-                            <span className="block text-xs text-orange-400 mb-1">Shopee (14% + R$4)</span>
-                            <span className="text-lg font-bold text-slate-200">R$ {resultadoCalculo.shopee.precoAnuncio}</span>
-                            <span className="block text-[10px] text-slate-400 mt-1">Lucro: R$ {resultadoCalculo.shopee.lucroLiquido}</span>
-                          </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
                           <div className="bg-slate-900 border border-yellow-500/30 p-3 rounded-lg text-center">
                             <span className="block text-xs text-yellow-400 mb-1">Mercado Livre (16.5% + R$6)</span>
                             <span className="text-lg font-bold text-slate-200">R$ {resultadoCalculo.mercadoLivre.precoAnuncio}</span>

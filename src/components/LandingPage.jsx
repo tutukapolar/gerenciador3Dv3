@@ -91,7 +91,7 @@ export default function LandingPage() {
               Precifique e gerencie sua produção 3D com <span className="text-indigo-400">lucro real</span>.
             </h1>
             <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-              Calculadora completa para <strong>FDM e Resina (SLA)</strong>, gestão de frota de impressoras, automação de anúncios para Shopee/Mercado Livre e controle de encomendas em um só lugar.
+              Calculadora completa para <strong>FDM e Resina (SLA)</strong>, gestão de frota de impressoras, preparação de anúncios e controle de encomendas em um só lugar.
             </p>
 
             <div className="grid grid-cols-3 gap-4 pt-4 border-t border-slate-800 text-slate-300">
@@ -100,8 +100,8 @@ export default function LandingPage() {
                 <span className="text-xs text-slate-500">Precisão nos custos</span>
               </div>
               <div>
-                <span className="block text-2xl font-bold text-white">Shopee/ML</span>
-                <span className="text-xs text-slate-500">Taxas atualizadas</span>
+                <span className="block text-2xl font-bold text-white">Loja 3D</span>
+                <span className="text-xs text-slate-500">Pedidos e estoque</span>
               </div>
               <div>
                 <span className="block text-2xl font-bold text-white">FDM & SLA</span>
@@ -200,7 +200,7 @@ export default function LandingPage() {
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Até 3 produtos no catálogo</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Até 5 filamentos no estoque</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Calculadora de Custo Real (PIX/Direto)</li>
-                  <li className="flex items-center gap-2 text-slate-500"><Lock className="w-4 h-4" /> Marketplaces (Shopee/ML/TikTok Bloqueados)</li>
+                  <li className="flex items-center gap-2 text-slate-500"><Lock className="w-4 h-4" /> Taxas de marketplaces bloqueadas</li>
                   <li className="flex items-center gap-2 text-slate-500"><Lock className="w-4 h-4" /> Módulo de Resina (SLA Bloqueado)</li>
                 </ul>
               </div>
@@ -226,7 +226,7 @@ export default function LandingPage() {
                 <ul className="space-y-3 text-xs text-slate-300">
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Impressoras e Frota <strong>Ilimitadas</strong></li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Produtos e Estoque <strong>Ilimitados</strong></li>
-                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Calculadora Completa (Shopee, ML, TikTok)</li>
+                  <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Precificação para Mercado Livre e TikTok</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> <strong>Módulo SLA Completo</strong> (Resina e IPA)</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Gerador de Anúncios Formatados</li>
                   <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-400" /> Simulador de mão de obra e setup</li>

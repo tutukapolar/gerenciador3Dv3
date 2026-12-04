@@ -9,6 +9,6 @@ export const PLAN_LIMITS = {
     maxPrinters: Infinity,
     maxProducts: Infinity,
     maxFilaments: Infinity,
-    allowedChannels: ['*'], // Liberta Mercado Livre, TikTok, Shopee, etc.
+    allowedChannels: ['*'], // Libera todos os canais de venda disponíveis.
   },
 };

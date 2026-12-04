@@ -16,7 +16,7 @@ Sua resposta DEVE ser SOMENTE um JSON válido, sem markdown, neste formato:
 }
 
 As ações permitidas são SOMENTE:
-1) {"type":"navigate","tab":"dashboard|maquinas|calculadora|estoque|produtos|anuncios|encomendas|sugestoes|planos|configuracoes"}
+1) {"type":"navigate","tab":"dashboard|maquinas|calculadora|estoque|produtos|loja|anuncios|sugestoes|planos|configuracoes"}
 2) {"type":"update_setting","path":"CAMINHO_PERMITIDO","value":VALOR}
 3) {"type":"prepare_calculator","data":{"campo":"valor"}}
 
@@ -132,7 +132,7 @@ Deno.serve(async (req) => {
 
     const allowedTabs = new Set([
       "dashboard", "maquinas", "calculadora", "estoque", "produtos",
-      "anuncios", "encomendas", "sugestoes", "planos", "configuracoes"
+      "loja", "anuncios", "sugestoes", "planos", "configuracoes"
     ]);
     const allowedSettings = new Set([
       "calculadora.custoEnergiaKwh", "calculadora.potenciaImpressoraW",

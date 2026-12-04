@@ -45,7 +45,7 @@ Deno.serve(async (req) => {
     const diferencial = String(body.diferencial || "");
     const prazoEnvio = String(body.prazoEnvio || "");
     const tom = String(body.tom || "persuasivo");
-    const plataforma = String(body.plataforma || "shopee");
+    const plataforma = String(body.plataforma || "mercadolivre");
 
     const informacoes = `
 PRODUTO:

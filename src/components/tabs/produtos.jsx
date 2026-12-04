@@ -1,4 +1,5 @@
 import ReceitaProduto from '../ReceitaProduto';
+import EstoqueProduto from '../EstoqueProduto';
 import { enviarImagem } from '../../utils/media';
 import React from 'react';
 import { useApp } from '../../context/AppContext';
@@ -150,6 +151,10 @@ export default function ProdutosTab() {
     supabase
   } = useApp();
 
+  const produtosOrdenados = [...produtos].sort((a, b) => (
+    String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR', { sensitivity: 'base' })
+  ));
+
   return (
     <>
         {abaAtiva === 'produtos' && (
@@ -167,8 +172,8 @@ export default function ProdutosTab() {
                 Nenhum produto cadastrado.
               </p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {produtos.map(p => (
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+                {produtosOrdenados.map(p => (
                   <div key={p.id} className="bg-slate-900 p-4 rounded-lg border border-slate-700 flex flex-col justify-between space-y-2">
                     <div>
                       {p.imagem_url && <img src={p.imagem_url} alt={p.nome} className="w-full h-40 object-cover rounded-lg mb-3" />}
@@ -177,6 +182,7 @@ export default function ProdutosTab() {
                       </label>
                       <h3 className="font-bold text-slate-100">{p.nome}</h3>
                       <ReceitaProduto produto={p}/>
+                      <EstoqueProduto produto={p}/>
                       <p className="text-xs text-slate-400">Custo: R$ {p.custo_total}</p>
                     </div>
                     <div className="flex justify-between items-center pt-2 border-t border-slate-800">

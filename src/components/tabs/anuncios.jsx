@@ -217,7 +217,6 @@ export default function AnunciosTab() {
                 onChange={e => setPlataformaAnuncio(e.target.value)}
                 className="w-full bg-slate-900 border border-slate-700 rounded p-2.5 text-sm text-slate-200"
               >
-                <option value="shopee">Shopee (Foco em cupom/frete)</option>
                 <option value="mercadolivre">Mercado Livre (Foco em qualidade/especificações)</option>
                 <option value="instagram">Instagram / TikTok (Legenda + hashtags)</option>
               </select>

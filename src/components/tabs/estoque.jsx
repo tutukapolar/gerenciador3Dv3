@@ -96,8 +96,6 @@ export default function EstoqueTab() {
     setCalcData,
     resultadoCalculo,
     setResultadoCalculo,
-    produtos,
-    setProdutos,
     encomendas,
     setEncomendas,
     novaEncomenda,
@@ -154,13 +152,16 @@ export default function EstoqueTab() {
         {abaAtiva === 'estoque' && (() => {
           const limiteGratuito = userPlan === 'gratuito';
           const noLimite = limiteGratuito && filamentos.length >= 5;
+          const filamentosOrdenados = [...filamentos].sort((a, b) => (
+            String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR', { sensitivity: 'base' })
+          ));
           const campoEstoque = 'w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus-visible:ring-2 focus-visible:ring-indigo-500/70';
           return (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
               <div>
                 <h2 className="text-2xl font-extrabold text-white tracking-tight">Estoque de materiais</h2>
-                <p className="text-sm text-slate-400 mt-1">Cadastre filamentos e resinas com preço, cor e peso restante — os mesmos dados usados na calculadora.</p>
+                <p className="text-sm text-slate-400 mt-1">Cadastre filamentos e resinas usados na produção e na calculadora.</p>
               </div>
               <div className="flex items-center gap-2">
                 <span className="text-xs text-slate-400 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full">
@@ -261,7 +262,7 @@ export default function EstoqueTab() {
                 </div>
               ) : (
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {filamentos.map(f => {
+                  {filamentosOrdenados.map(f => {
                     const peso = Number(f.peso_atual_g ?? 1000);
                     const bobinaRef = 1000;
                     const percentual = Math.max(0, Math.min(100, (peso / bobinaRef) * 100));

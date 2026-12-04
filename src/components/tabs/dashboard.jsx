@@ -152,7 +152,7 @@ export default function DashboardTab() {
     <>
         {abaAtiva === 'dashboard' && (
           <div className="space-y-6">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
               <div className="bg-slate-800 p-5 rounded-xl border border-slate-700">
                 <span className="text-xs text-slate-400 flex items-center gap-1">
                   <DollarSign className="w-4 h-4 text-emerald-400" /> Faturamento Total
@@ -176,7 +176,63 @@ export default function DashboardTab() {
                   </button>
                 )}
               </div>
+              <div className="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                <span className="text-xs text-slate-400 flex items-center gap-1">
+                  <Package className="w-4 h-4 text-indigo-400" /> Produtos prontos
+                </span>
+                <p className="text-2xl font-extrabold text-indigo-300 mt-1">
+                  {produtos.reduce((total, produto) => total + Number(produto.estoque_unidades || 0), 0)} unidades
+                </p>
+              </div>
             </div>
+
+            <section className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h2 className="font-bold text-slate-200">Atenção ao estoque</h2>
+                  <button onClick={() => setAbaAtiva('estoque')} className="text-xs text-indigo-300 hover:text-indigo-200">Abrir estoque</button>
+                </div>
+                {(() => {
+                  const produtosBaixos = produtos.filter(produto => Number(produto.estoque_unidades || 0) < 3);
+                  const materiaisBaixos = filamentos.filter(material => Number(material.peso_atual_g || 0) < 200);
+                  if (!produtosBaixos.length && !materiaisBaixos.length) {
+                    return <p className="text-sm text-slate-400">Sem alertas de estoque no momento.</p>;
+                  }
+                  return (
+                    <ul className="space-y-2 text-sm">
+                      {produtosBaixos.slice(0, 4).map(produto => (
+                        <li key={`produto-${produto.id}`} className="flex justify-between gap-3 text-amber-200">
+                          <span className="truncate">{produto.nome}</span>
+                          <span className="shrink-0">{Number(produto.estoque_unidades || 0)} un.</span>
+                        </li>
+                      ))}
+                      {materiaisBaixos.slice(0, 4).map(material => (
+                        <li key={`material-${material.id}`} className="flex justify-between gap-3 text-amber-200">
+                          <span className="truncate">{material.nome}</span>
+                          <span className="shrink-0">{Number(material.peso_atual_g || 0)} g</span>
+                        </li>
+                      ))}
+                    </ul>
+                  );
+                })()}
+              </div>
+              <div className="bg-slate-800 p-5 rounded-xl border border-slate-700">
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <h2 className="font-bold text-slate-200">Fila de encomendas</h2>
+                  <button onClick={() => setAbaAtiva('loja')} className="text-xs text-indigo-300 hover:text-indigo-200">Ver encomendas</button>
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="bg-slate-900 rounded-lg p-3">
+                    <p className="text-xs text-slate-400">Pendentes</p>
+                    <p className="text-xl font-bold text-amber-300">{encomendas.filter(item => item.status === 'Pendente').length}</p>
+                  </div>
+                  <div className="bg-slate-900 rounded-lg p-3">
+                    <p className="text-xs text-slate-400">Imprimindo</p>
+                    <p className="text-xl font-bold text-cyan-300">{encomendas.filter(item => item.status === 'Imprimindo').length}</p>
+                  </div>
+                </div>
+              </div>
+            </section>
 
             <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 space-y-4">
               <h2 className="text-lg font-bold text-slate-200 flex items-center gap-2">

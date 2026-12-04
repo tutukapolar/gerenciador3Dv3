@@ -6,7 +6,6 @@ import {
   Calculator, 
   Package, 
   ShoppingCart, 
-  ListOrdered, 
   Trash2,
   Plus, 
   Box,
@@ -49,7 +48,6 @@ import CalculadoraTab from './tabs/calculadora';
 import EstoqueTab from './tabs/estoque';
 import ProdutosTab from './tabs/produtos';
 import AnunciosTab from './tabs/anuncios';
-import EncomendasTab from './tabs/encomendas';
 import SugestoesTab from './tabs/sugestoes';
 import PlanosTab from './tabs/planos';
 import OnboardingWizard from './OnboardingWizard';
@@ -77,7 +75,6 @@ export default function DashboardLayout() {
     { id: 'produtos', label: 'Produtos', icon: ShoppingCart },
     { id: 'loja', label: 'Minha Loja', icon: Store },
     { id: 'anuncios', label: 'Anúncios', icon: Megaphone },
-    { id: 'encomendas', label: 'Encomendas', icon: ListOrdered },
     { id: 'sugestoes', label: isAdmin ? 'Sugestões (Admin)' : 'Sugestões', icon: MessageSquare },
     { id: 'planos', label: 'Planos SaaS', icon: CreditCard },
     { id: 'configuracoes', label: 'Configurações', icon: Settings },
@@ -150,7 +147,6 @@ export default function DashboardLayout() {
         <ProdutosTab />
         <LojaTab />
         <AnunciosTab />
-        <EncomendasTab />
         <SugestoesTab />
         <PlanosTab />
         <ConfiguracoesTab orderedTabs={orderedTabs} tabPrefs={tabPrefs} toggleFavorite={toggleFavorite} moveTab={moveTab} resetTabs={() => setTabPrefs({ order: [], favorites: [] })} />

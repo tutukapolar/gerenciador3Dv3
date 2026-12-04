@@ -245,7 +245,7 @@ export default function App() {
   const [gerandoIA, setGerandoIA] = useState(false);
   const [textoAnuncioGerado, setTextoAnuncioGerado] = useState('');
   const [tomAnuncio, setTomAnuncio] = useState('persuasivo');
-  const [plataformaAnuncio, setPlataformaAnuncio] = useState('shopee');
+  const [plataformaAnuncio, setPlataformaAnuncio] = useState('mercadolivre');
   const [detalhesAnuncio, setDetalhesAnuncio] = useState({
     material: '',
     cor: '',
@@ -842,7 +842,6 @@ useEffect(() => {
       custoInsumos: custoInsumos.toFixed(2),
       custoTotalBase: custoTotalBase.toFixed(2),
       precoVendaDireta: precoVendaDireta.toFixed(2),
-      shopee: calcularPlataforma(14, 4.00),
       mercadoLivre: calcularPlataforma(16.5, 6.00),
       tikTok: calcularPlataforma(12, 3.00)
     });
@@ -868,7 +867,6 @@ useEffect(() => {
       preco_sugerido: parseFloat(resultadoCalculo.precoVendaDireta),
       custo_total: parseFloat(resultadoCalculo.custoTotalBase),
       tempo_horas: parseFloat(resultadoCalculo.tempoTotalH),
-      shopee_preco: userPlan === 'pro' ? parseFloat(resultadoCalculo.shopee.precoAnuncio) : null,
       ml_preco: userPlan === 'pro' ? parseFloat(resultadoCalculo.mercadoLivre.precoAnuncio) : null,
       tiktok_preco: userPlan === 'pro' ? parseFloat(resultadoCalculo.tikTok.precoAnuncio) : null,
       peso_g: parseFloat(resultadoCalculo.pesoOuVolumeTotal),
@@ -911,7 +909,7 @@ useEffect(() => {
     const data = criada ? [criada] : null;
 
     if (error) {
-      alert('Erro ao gravar encomenda: Verifique o banco de dados Supabase.');
+      alert(`Não foi possível registrar a encomenda: ${error.message}`);
       console.error(error);
       return;
     }
@@ -925,6 +923,9 @@ useEffect(() => {
       setEncomendas([...encomendas, data[0]]);
       const {data: novosFilamentos}=await supabase.from('estoque_filamentos').select('*').eq('user_id',session.user.id);
       if(novosFilamentos) setFilamentos(novosFilamentos);
+      const {data: novosProdutos, error: produtosError}=await supabase.from('produtos').select('*').eq('user_id',session.user.id);
+      if(novosProdutos) setProdutos(novosProdutos);
+      if(produtosError) console.error('Encomenda criada, mas o saldo dos produtos não foi atualizado na tela:', produtosError);
       setNovaEncomenda({ cliente: '', contato: '', endereco: '', produtoId: '', produtoNome: '', quantidade: 1, valorProduto: '', taxaEntrega: '', status: 'Pendente', impressoraId: '' });
       alert('Encomenda registrada com sucesso!');
     }
@@ -1057,7 +1058,6 @@ Produzido com tecnologia de Impressão 3D profissional, garantindo resistência 
 
 💰 VALORES SUGERIDOS PARA VENDA:
 🛒 Venda Direta (PIX): R$ ${produtoAnuncio.preco_sugerido}
-🟠 Shopee: R$ ${produtoAnuncio.shopee_preco || 'Consulte Plano PRO'}
 🟡 Mercado Livre: R$ ${produtoAnuncio.ml_preco || 'Consulte Plano PRO'}
 🎵 TikTok Shop: R$ ${produtoAnuncio.tiktok_preco || 'Consulte Plano PRO'}
 
